@@ -39,9 +39,13 @@
       }
     }
 
-    // 把自帶 entry 的 chunk push 進去，靠 webpack「push 即執行 entry」契約拿 require。
+    // 拿 __webpack_require__：wp5 runtime-fn 契約為主，wp4 executeModules entry 為後備。
     function grabRequire(arr) {
       try {
+        // wp5：第三元素為函式，runtime 會 runtime(require) 呼叫之；空 modules，不汙染 registry。
+        arr.push([[OUR_CHUNK], {}, function (require) { webpackRequire = require; }]);
+        if (webpackRequire) return;
+        // 後備 wp4：第三元素為 executeModules，push 即 require(OUR_MODULE) 執行拿 require。
         var mods = {};
         mods[OUR_MODULE] = function (module, exports, require) { webpackRequire = require; };
         arr.push([[OUR_CHUNK], mods, [[OUR_MODULE]]]);

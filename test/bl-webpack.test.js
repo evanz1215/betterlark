@@ -83,7 +83,8 @@ function jsonpCallback(parentPush, data) {
   }
   var r = parentPush ? parentPush(data) : undefined; // 原生 push：把 chunk 存進承載陣列
   var exec = data[2], result;
-  if (exec) for (var i = 0; i < exec.length; i++) result = webpackRequire(exec[i][0]);
+  if (typeof exec === 'function') result = exec(webpackRequire);            // wp5 runtime-fn：runtime(require)
+  else if (exec) for (var i = 0; i < exec.length; i++) result = webpackRequire(exec[i][0]); // wp4 executeModules
   return result;
 }
 
@@ -107,13 +108,16 @@ g.push([[7], realModules]);
 // ── 標準 1：攔截邏輯 ──
 var mods = BL.Webpack.modules;
 var intercepted = mods.filter(function (m) { return m.id !== GRAB_ID; });
-console.log('標準 1 攔截：modules.length=' + mods.length + '（含 grab module）, 注入攔截數=' + intercepted.length);
+console.log('標準 1 攔截：modules.length=' + mods.length + '（wp5 空 modules，不含 grab module）, 注入攔截數=' + intercepted.length);
 eq(intercepted.length, N, '攔截到的注入 module 數 === N');
 assert(intercepted.length > 0, '攔截數 N > 0');
+// wp5 runtime-fn 契約下 grab chunk 為空 modules → 不汙染 registry/modules（順帶修探針徽章 +1）
+eq(mods.length, N, 'modules.length 等於注入數 N（攔截數不含 grab module）');
+assert(!BL.Webpack.registry[GRAB_ID], 'grab module 未進 registry（wp5 空 modules）');
 ['mod_alpha', 'mod_plain1', 'mod_plain2'].forEach(function (id) {
   assert(!!BL.Webpack.registry[id], 'registry 含注入 module ' + id);
 });
-assert(typeof BL.Webpack.require === 'function', 'grab-require 取得 __webpack_require__（findByProps 前置）');
+assert(typeof BL.Webpack.require === 'function', 'wp5 runtime-fn 契約下 grab-require 取得 __webpack_require__（findByProps 前置）');
 
 // ── 標準 2：findByProps 定位已知模組 ──
 var found = BL.Webpack.findByProps('alpha', 'beta');
