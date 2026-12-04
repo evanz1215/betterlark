@@ -1,23 +1,21 @@
 /*
- * lark-copy-unlock
- * @name Lark Copy Unlock
+ * copy-unlock
+ * @name Copy Unlock
  * @version 1.0.0
- * @description 關閉 Lark 剪貼簿保護，讓複製的內容可以貼到其他 app。
- * 永久關閉 Lark 的「貼上保護 / 剪貼簿防洩密」控制，讓在 Lark 內複製的內容以純文字
- * 寫入 Windows 剪貼簿，可以直接貼到其他 app（記事本、瀏覽器、VS Code…）。
+ * @description 關閉 Lark 剪貼簿保護，讓在 Lark 內複製的內容以純文字寫入系統剪貼簿，
+ *              可直接貼到其他 app（記事本、瀏覽器、VS Code…）。
  *
- * 原理（詳見 lark-analysis-report.md §八／§九）：
- *   - 決定「寫純文字」或「寫 <lark-paste-protect> 加密版」的是 native 的
- *     ShellAPI.app.security.getClipboardControlStatus().enabled。
- *   - Lark 自己的 PcPasteProtectionPlugin 會在需要時呼叫
- *     switchClipboardControlStatus({enabled:true})；它的 exemptWriteText 也是
- *     「暫時關掉 → 寫入 → 再開回」，證明關掉後 native 就會寫純文字。
- *   - 這個 enabled 狀態由 native 端持有，任一 renderer 關掉即全 app 生效。
+ * 功能：
+ *   Lark 預設會把複製的內容寫成加密的 <lark-paste-protect> 版本，貼到外部 app 是亂碼或空白。
+ *   本插件把這個保護固定為關閉，複製出來就是純文字。
  *
  * 做法：
- *   1. 每秒檢查 getClipboardControlStatus()，只要被開回 true 就立刻關閉。
+ *   這個保護的開關是 native 狀態 ShellAPI.app.security.getClipboardControlStatus().enabled，
+ *   狀態由 native 持有、全 app 共用，關一次即整個 Lark 生效。插件三步壓制：
+ *   1. 每秒檢查 getClipboardControlStatus()，只要被開回 true 就呼叫
+ *      switchClipboardControlStatus({enabled:false}) 關掉。
  *   2. 把保護狀態的 localStorage 紀錄設成 0，避免 Lark 開機時自己再打開。
- *   3. 保險：包一層 navigator.clipboard.write/​writeText，寫入前再關一次。
+ *   3. 保險：包一層 navigator.clipboard.write / writeText，真正寫入前再關一次。
  *
  * 注意：這是繞過企業 DLP 的行為。只可在你被授權的裝置／環境使用。
  */
