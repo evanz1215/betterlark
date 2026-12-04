@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "plugins": [
+    { "file": "copy-unlock.js", "enabled": true },
+    { "file": "screenshot-unlock.js", "enabled": true }
+  ]
+}

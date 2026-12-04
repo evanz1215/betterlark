@@ -1,0 +1,14 @@
+{
+  "name": "betterlark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BetterDiscord 式的 Lark 桌面客戶端插件框架：注入一次 loader，之後丟 .js 熱載插件。",
+  "scripts": {
+    "patch": "node install.js",
+    "restore": "node install.js --restore",
+    "dry": "node install.js --dry"
+  },
+  "dependencies": {
+    "@electron/asar": "^3.2.0"
+  }
+}
