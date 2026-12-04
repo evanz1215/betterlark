@@ -2,9 +2,6 @@
 
 BetterDiscord 式的 Lark 桌面客戶端（Windows）插件框架：**注入一次 loader，之後丟 `.js` 熱載插件。**
 
-> ⚠️ **合規提醒**：本專案會修改企業通訊客戶端的檔案，並繞過 Lark 的剪貼簿／螢幕防洩密（DLP）控制。
-> 只可在你被授權的裝置／環境使用。正式環境請先確認公司資安規範，或請 IT／管理員調整該群組設定。
-
 架構與逆向分析見 [`docs/architecture.md`](./docs/architecture.md)。
 
 ## 運作方式

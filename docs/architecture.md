@@ -68,7 +68,6 @@ BetterDiscord 式的 Lark 桌面客戶端（Windows）插件框架。核心理�
 - **資料夾自動列舉未測** → 用 `manifest.json` 列已知檔名，不靠目錄掃描。
 - **`before-js-load.js` 路徑分隔符**：此 Lark 版本以 `\js\before-js-load.js` 打包；OTA 改版可能變動，`ENTRIES` 要跟著調。
 - **無熱載 fallback**：若執行期 `file://` 載入失敗則插件全不生效（未保留 bake 退路）。
-- **合規**：改企業客戶端、繞 DLP，僅限授權裝置／環境。
 
 ## 驗證
 

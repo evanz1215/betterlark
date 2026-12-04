@@ -11,7 +11,7 @@
 //   node install.js --restore  還原成未改過的原始 resource.asar
 //   node install.js --dry      只印出要注入的 loader（不碰 asar），用來自我檢查
 //
-// 限制：renderer context，CSP 有效、無 Node fs。改客戶端檔案，使用前請確認合規。
+// 限制：renderer context，CSP 有效、無 Node fs。
 
 const fs = require('fs');
 const path = require('path');
