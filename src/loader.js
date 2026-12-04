@@ -153,7 +153,7 @@
     window.BL = BL;
 
     // 一次性探針徽章：T1 肉眼驗證真機攔截模組數與是否取得 require。交付前設 false 或移除。
-    var SHOW_PROBE = true;
+    var SHOW_PROBE = false;
     if (SHOW_PROBE && typeof document !== 'undefined') {
       var showBadge = function () {
         try {
